@@ -4,53 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LunaLux 2110</title>
-<meta name="description" content="An open SMPTE ST 2110 engine for macOS and Ubuntu: receive, send, view and multiview video over IP.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="An open SMPTE ST 2110 engine for macOS and Ubuntu: send, receive, view and multiview video over IP.">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="dark light">
 <style>
-:root{--bg:#fafaf8;--fg:#1b1d22;--muted:#5b6070;--line:#d9dbe2;--accent:#3b4bd8;--accent-fg:#fff;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#101218;--fg:#e8e9ee;--muted:#9aa0b2;--line:#2a2e3a;--accent:#8e9bff;--accent-fg:#101218;--card:#171a22}}
+:root{--bg:#f6f6f9;--fg:#15171d;--muted:#5a6072;--line:#dcdee6;--card:#ffffff;--accent:#3a46d6;--accent-fg:#fff;--shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px rgba(20,24,60,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#07040f;--fg:#ecebf4;--muted:#9a9ab4;--line:#24203a;--card:#120d22;--accent:#9aa4ff;--accent-fg:#0b0817;--shadow:0 1px 2px rgba(0,0,0,.6),0 16px 40px rgba(0,0,0,.5)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
-main{max-width:42rem;margin:0 auto;padding:56px 16px 40px}
-h1{font-size:2.4rem;line-height:1.1;margin:0 0 .4rem;letter-spacing:-.02em}
-.tag{font-size:1.2rem;color:var(--muted);margin:0 0 2rem}
-p{margin:0 0 1.1rem;overflow-wrap:anywhere}
-.status{display:inline-block;padding:.25rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.9rem;color:var(--muted);margin:.4rem 0 1.6rem}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px;margin:0 0 1.6rem}
-.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:10px;margin:1.6rem 0 2rem}
-.links a{display:block;text-align:center;padding:.7rem 1rem;border-radius:8px;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600}
-.links a:hover,.links a:focus-visible{filter:brightness(1.1);outline:2px solid var(--fg);outline-offset:2px}
-.small{font-size:.92rem;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+.wrap{max-width:72rem;margin:0 auto;padding:0 16px}
+header.hero{padding:56px 0 24px}
+.brand{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand img{width:128px;height:128px;border-radius:28px;box-shadow:var(--shadow)}
+.brand h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.02em}
+.brand .tag{margin:.3rem 0 0;font-size:1.15rem;color:var(--muted);max-width:40rem}
+.status{display:inline-block;margin:14px 0 0;padding:.25rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.9rem;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0}
+.cta a{display:inline-block;padding:.75rem 1.3rem;border-radius:10px;text-decoration:none;font-weight:600;background:var(--accent);color:var(--accent-fg)}
+.cta a.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.cta a:hover,.cta a:focus-visible{filter:brightness(1.08);outline:2px solid var(--fg);outline-offset:2px}
+figure{margin:0}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+figcaption{font-size:.95rem;color:var(--muted);margin:.6rem 0 0}
+.hero-shot{margin:34px 0 0}
+section{padding:48px 0 0}
+h2{font-size:1.6rem;letter-spacing:-.01em;margin:0 0 18px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));gap:14px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 16px}
+.app img{width:96px;height:96px;border-radius:22px;box-shadow:var(--shadow)}
+.app h3{margin:14px 0 4px;font-size:1.05rem}
+.app p{margin:0;font-size:.95rem;color:var(--muted)}
+.plus{margin:14px 0 0;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin:0 0 40px}
+.row.flip .text{order:2}
+.row .text p{margin:0 0 .8rem}
+@media (max-width:860px){.row{grid-template-columns:1fr}.row.flip .text{order:0}}
+.lead{font-size:1.1rem}
+ul.plain{margin:0;padding-left:1.2rem}
+ul.plain li{margin:0 0 .35rem}
+footer{margin:56px 0 0;border-top:1px solid var(--line);padding:22px 0 40px;font-size:.92rem;color:var(--muted)}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px}
+footer a{color:var(--fg);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<main>
-<h1>LunaLux 2110</h1>
-<p class="tag">Open SMPTE ST 2110 video over IP, for macOS and Ubuntu.</p>
+<div class="wrap">
 
-<p>LunaLux is an open engine for sending, receiving, viewing and multiviewing SMPTE ST 2110 video. It runs on Apple-silicon Macs and on Ubuntu.</p>
-<p>It speaks NMOS IS-04 and IS-05 and keeps time with PTP. It works with Blackmagic 2110 IP converters and with OBS. The PyroWave codec carries 4K over 10 GbE.</p>
+<header class="hero">
+  <div class="brand">
+    <img src="images/icons/settings-256.png" width="128" height="128" alt="The LunaLux icon: a television">
+    <div>
+      <h1>LunaLux 2110</h1>
+      <p class="tag">An open SMPTE ST 2110 engine for macOS and Ubuntu. Send, receive, view and multiview video over IP.</p>
+      <span class="status">Version 0.4.0 · pre-1.0 · Apple Silicon Macs and Ubuntu 26.04</span>
+    </div>
+  </div>
+  <div class="cta">
+    <a href="https://github.com/lunalux-2110/lunalux-engine/releases">Download</a>
+    <a class="alt" href="https://github.com/lunalux-2110">GitHub</a>
+  </div>
+  <figure class="hero-shot">
+    <div class="shot"><img src="images/multiview.png" width="1920" height="1080" alt="A LunaLux Multiview wall: four live tiles, each labelled with the machine and stream it shows"></div>
+    <figcaption>A 2×2 LunaLux Multiview wall. Every tile is named by the machine that sends it and the group it arrives on.</figcaption>
+  </figure>
+</header>
 
-<span class="status">0.4.0 · pre-1.0 · macOS and Ubuntu</span>
+<section>
+  <h2>The apps</h2>
+  <div class="apps">
+    <div class="app"><img src="images/icons/settings-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux</h3><p>The engine. Runs at login. Sends, receives, and speaks NMOS and PTP for the whole machine.</p></div>
+    <div class="app"><img src="images/icons/settings-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Settings</h3><p>One page per machine: connections, senders, the PTP clock, timing, events, system.</p></div>
+    <div class="app"><img src="images/icons/viewer-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Viewer</h3><p>A window that is a receiver. Name it, route a stream to it, keep it.</p></div>
+    <div class="app"><img src="images/icons/multiview-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Multiview</h3><p>A wall of tiles with labels and sound, which can send its own picture back out.</p></div>
+    <div class="app"><img src="images/icons/sender-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Sender</h3><p>Test patterns, a counter, tone. Each one is a sender on the network.</p></div>
+  </div>
+  <p class="plus">Plus a <a href="https://github.com/lunalux-2110/lunalux-obs">plugin for OBS Studio</a> and the <a href="https://github.com/lunalux-2110/lunalux-codec-pyrowave">PyroWave codec</a> for 4K on 10 GbE.</p>
+</section>
 
-<!-- Screenshots: add <div class="shots"><img src="images/…" alt="…"></div> here once the engine's docs/images exist. -->
+<section>
+  <h2>What it does</h2>
+  <div class="row">
+    <div class="text lead">
+      <p>LunaLux turns a Mac or an Ubuntu machine into an ST 2110 device.
+      It sends test patterns, receives streams into windows, and builds multiviewer walls.
+      It speaks raw ST 2110-20 video and ST 2110-30 audio.
+      It works with Blackmagic 2110 IP converters and with OBS Studio.</p>
+      <p>Every sender and receiver is on NMOS.
+      Any IS-05 controller can route it, and LunaLux can route other vendors' devices.
+      Clocks follow PTP.
+      For 4K on a 10 GbE network there is PyroWave, a light wavelet codec carried as ST 2110-22.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/settings-nmos.jpg" width="1920" height="1200" alt="LunaLux Settings, NMOS page: this machine's senders on the left, its receivers on the right, routes patched between them" loading="lazy"></div>
+      <figcaption>Settings → NMOS. Senders on the left, receivers on the right. Patch, or let any controller do it.</figcaption>
+    </figure>
+  </div>
 
-<nav class="links" aria-label="Project links">
-<a href="https://github.com/lunalux-2110/lunalux-engine">Engine</a>
-<a href="https://github.com/lunalux-2110/lunalux-obs">OBS plugin</a>
-<a href="https://github.com/lunalux-2110/lunalux-codec-pyrowave">PyroWave codec</a>
-<a href="https://github.com/lunalux-2110/lunalux-engine/releases">Releases</a>
-</nav>
+  <div class="row flip">
+    <div class="text">
+      <p><strong>Senders.</strong> Each pattern row is its own sender with its own group.
+      A group is chosen when the sender is made and checked against everything on the network.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/settings-sender.jpg" width="1920" height="1200" alt="LunaLux Settings, Test Pattern Sender page with two rows running" loading="lazy"></div>
+      <figcaption>Settings → Test Pattern Sender.</figcaption>
+    </figure>
+  </div>
 
-<p>Built and tested with Blackmagic 2110 IP converters, OBS, 10 GbE Macs and Ubuntu.</p>
+  <div class="row">
+    <div class="text">
+      <p><strong>Every machine at a glance.</strong> Version, MTU, PTP, load, what it sends, what it receives, which apps are open.
+      Groups in use are read from the network, so two senders on one group show red.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/settings-machines.jpg" width="1920" height="1200" alt="LunaLux Settings, Machines page: one row per machine with its senders, receivers and apps, and the groups in use below" loading="lazy"></div>
+      <figcaption>Settings → Machines.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row flip">
+    <div class="text">
+      <p><strong>A Viewer is infrastructure.</strong> It is a named window and an NMOS receiver.
+      Route a stream to it from anywhere.
+      When the stream stops it says NO SIGNAL at once.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/viewer.png" width="1920" height="1080" alt="A LunaLux Viewer showing colour bars, with the stream's name and address on the picture" loading="lazy"></div>
+      <figcaption>A Viewer showing a pattern, named by the machine that sends it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Runs with</h2>
+  <ul class="plain">
+    <li>Blackmagic 2110 IP converters, in both directions</li>
+    <li>OBS Studio, as a source and as an output</li>
+    <li>NMOS IS-04 discovery and IS-05 connection, with or without a registry</li>
+    <li>PTP (ST 2059), 10 GbE, jumbo frames between LunaLux machines</li>
+    <li>macOS 11 or later on Apple Silicon; Ubuntu 26.04 LTS on x86-64</li>
+  </ul>
+</section>
 
 <footer>
-<p class="small">Licences: the engine is MIT or Apache-2.0. The OBS plugin is GPLv2. The PyroWave codec is MIT.</p>
-<p class="small">No analytics. No cookies.</p>
+  <div class="links">
+    <a href="https://github.com/lunalux-2110/lunalux-engine">Engine</a>
+    <a href="https://github.com/lunalux-2110/lunalux-obs">OBS plugin</a>
+    <a href="https://github.com/lunalux-2110/lunalux-codec-pyrowave">PyroWave codec</a>
+    <a href="https://github.com/lunalux-2110/lunalux-engine/releases">Releases</a>
+  </div>
+  <div>Engine: MIT or Apache-2.0 · OBS plugin: GPL-2.0 · PyroWave codec: MIT</div>
 </footer>
-</main>
+
+</div>
 </body>
 </html>
