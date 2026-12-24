@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LunaLux 2110</title>
+<meta name="description" content="An open SMPTE ST 2110 engine for macOS and Ubuntu: receive, send, view and multiview video over IP.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fafaf8;--fg:#1b1d22;--muted:#5b6070;--line:#d9dbe2;--accent:#3b4bd8;--accent-fg:#fff;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101218;--fg:#e8e9ee;--muted:#9aa0b2;--line:#2a2e3a;--accent:#8e9bff;--accent-fg:#101218;--card:#171a22}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:56px 16px 40px}
+h1{font-size:2.4rem;line-height:1.1;margin:0 0 .4rem;letter-spacing:-.02em}
+.tag{font-size:1.2rem;color:var(--muted);margin:0 0 2rem}
+p{margin:0 0 1.1rem;overflow-wrap:anywhere}
+.status{display:inline-block;padding:.25rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.9rem;color:var(--muted);margin:.4rem 0 1.6rem}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px;margin:0 0 1.6rem}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:10px;margin:1.6rem 0 2rem}
+.links a{display:block;text-align:center;padding:.7rem 1rem;border-radius:8px;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600}
+.links a:hover,.links a:focus-visible{filter:brightness(1.1);outline:2px solid var(--fg);outline-offset:2px}
+.small{font-size:.92rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2rem}
+</style>
+</head>
+<body>
+<main>
+<h1>LunaLux 2110</h1>
+<p class="tag">Open SMPTE ST 2110 video over IP, for macOS and Ubuntu.</p>
+
+<p>LunaLux is an open engine for sending, receiving, viewing and multiviewing SMPTE ST 2110 video. It runs on Apple-silicon Macs and on Ubuntu.</p>
+<p>It speaks NMOS IS-04 and IS-05 and keeps time with PTP. It works with Blackmagic 2110 IP converters and with OBS. The PyroWave codec carries 4K over 10 GbE.</p>
+
+<span class="status">0.4.0 · pre-1.0 · macOS and Ubuntu</span>
+
+<!-- Screenshots: add <div class="shots"><img src="images/…" alt="…"></div> here once the engine's docs/images exist. -->
+
+<nav class="links" aria-label="Project links">
+<a href="https://github.com/lunalux-2110/lunalux-engine">Engine</a>
+<a href="https://github.com/lunalux-2110/lunalux-obs">OBS plugin</a>
+<a href="https://github.com/lunalux-2110/lunalux-codec-pyrowave">PyroWave codec</a>
+<a href="https://github.com/lunalux-2110/lunalux-engine/releases">Releases</a>
+</nav>
+
+<p>Built and tested with Blackmagic 2110 IP converters, OBS, 10 GbE Macs and Ubuntu.</p>
+
+<footer>
+<p class="small">Licences: the engine is MIT or Apache-2.0. The OBS plugin is GPLv2. The PyroWave codec is MIT.</p>
+<p class="small">No analytics. No cookies.</p>
+</footer>
+</main>
+</body>
+</html>
