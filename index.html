@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LunaLux 2110</title>
-<meta name="description" content="Open-source SMPTE ST 2110 for macOS and Ubuntu. LunaLux sends video over IP, receives it into windows, and builds multiviewer walls, with NMOS and PTP handled for you.">
+<meta name="description" content="SMPTE ST 2110 on the Mac you already own. LunaLux puts a Mac or an Ubuntu box on the media network as a sender, a receiver and a multiviewer. Open source.">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="color-scheme" content="dark light">
@@ -60,7 +60,7 @@ footer a:hover{text-decoration:underline}
     <img src="images/icons/settings-256.png" width="128" height="128" alt="The LunaLux icon: a television">
     <div>
       <h1>LunaLux 2110</h1>
-      <p class="tag">Open-source SMPTE ST 2110 for macOS and Ubuntu. LunaLux sends video over IP, receives it into windows, and builds multiviewer walls, with NMOS and PTP handled for you.</p>
+      <p class="tag">ST 2110 on the Mac you already own. LunaLux puts a Mac or an Ubuntu box on the media network as a sender, a receiver and a multiviewer, next to the converters, routed by the same controller. Open source.</p>
       <span class="status">Version 0.4.0 · pre-1.0 · Apple Silicon Macs and Ubuntu 26.04</span>
     </div>
   </div>
@@ -70,73 +70,72 @@ footer a:hover{text-decoration:underline}
   </div>
   <figure class="hero-shot">
     <div class="shot"><img src="images/multiview.png" width="1920" height="1080" alt="A LunaLux Multiview wall: four live tiles, each labelled with the machine and stream it shows"></div>
-    <figcaption>A 2×2 wall in LunaLux Multiview. The label on each tile is the name of the machine sending it and the multicast group it came in on.</figcaption>
+    <figcaption>Four feeds on one Mac's wall. Every tile says which machine it comes from and on which group, so nobody has to ask.</figcaption>
   </figure>
 </header>
 
 <section>
   <h2>The apps</h2>
   <div class="apps">
-    <div class="app"><img src="images/icons/settings-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux</h3><p>The engine itself. It starts at login and handles every stream on the machine, along with NMOS and PTP, so the apps below never have to.</p></div>
-    <div class="app"><img src="images/icons/settings-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Settings</h3><p>The engine's page, in a window. Connections, senders, the PTP clock, timing and events all live here, and you can open any other machine's page from it.</p></div>
-    <div class="app"><img src="images/icons/viewer-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Viewer</h3><p>Opens a window that is also an NMOS receiver. Give it a name and route a stream to it from anywhere on the network. It stays until you close it.</p></div>
-    <div class="app"><img src="images/icons/multiview-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Multiview</h3><p>Builds a wall of tiles, with labels and audio, out of whatever streams you route to it. The finished wall can go back out on the network as a stream of its own.</p></div>
-    <div class="app"><img src="images/icons/sender-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Sender</h3><p>Puts test patterns, a frame counter and a tone on the network. Each one is an ordinary sender that any controller can route.</p></div>
+    <div class="app"><img src="images/icons/settings-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux</h3><p>Lives in the menu bar and does the plumbing: PTP lock, NMOS registration, multicast, packet pacing. You should never have to think about it.</p></div>
+    <div class="app"><img src="images/icons/settings-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Settings</h3><p>Where you route things and see what is wrong. One page per machine, and you can open any machine's page from any other.</p></div>
+    <div class="app"><img src="images/icons/viewer-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Viewer</h3><p>A confidence monitor on any screen. Route a feed to it from your controller; it keeps that feed across reboots and shouts NO SIGNAL the moment it is gone.</p></div>
+    <div class="app"><img src="images/icons/multiview-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Multiview</h3><p>A multiviewer that is also a source. Build the wall, label it, listen to it, then send it to the gallery or the LED as one more stream.</p></div>
+    <div class="app"><img src="images/icons/sender-96.png" width="96" height="96" alt="" loading="lazy"><h3>LunaLux Sender</h3><p>Bars, grid, gradient, a latency counter and tone, each its own sender. Test sources your controller routes like a camera.</p></div>
   </div>
-  <p class="plus">There is also a <a href="https://github.com/lunalux-2110/lunalux-obs">plugin for OBS Studio</a>, and <a href="https://github.com/lunalux-2110/lunalux-codec-pyrowave">PyroWave</a>, a wavelet codec that fits 4K into a 10 GbE link.</p>
+  <p class="plus">And two more pieces: a <a href="https://github.com/lunalux-2110/lunalux-obs">plugin that puts OBS Studio on the 2110 network</a>, in and out, and <a href="https://github.com/lunalux-2110/lunalux-codec-pyrowave">PyroWave</a>, the codec that gets 4K down a 10 GbE link without adding a frame of delay.</p>
 </section>
 
 <section>
-  <h2>What it does</h2>
+  <h2>Why it exists</h2>
   <div class="row">
     <div class="text lead">
-      <p>LunaLux makes a Mac or an Ubuntu machine behave like any other ST 2110 device on the network.
-      It sends raw ST 2110-20 video and ST 2110-30 audio and receives them, with nothing proprietary in between,
-      so a Blackmagic IP converter can take what LunaLux sends and LunaLux can show what the converter sends.
-      OBS Studio plugs in the same way, as a source and as an output.</p>
-      <p>Every sender and receiver registers on NMOS. That means any IS-05 controller you already run can route LunaLux,
-      and LunaLux can route devices from other vendors. Clocks follow PTP.
-      When a 10 GbE link is too small for raw 4K, PyroWave compresses the picture lightly and carries it as ST 2110-22.</p>
+      <p>ST 2110 software assumes a rack of appliances and a budget to match.
+      We wanted the Mac on the desk to count: plug in a 10 GbE adapter, open a window, and see the converter's feed, raw, with nothing transcoding it on the way.</p>
+      <p>So LunaLux plays it straight. Raw ST 2110-20 video and 2110-30 audio, PTP timing, NMOS IS-04 and IS-05.
+      If your controller can route a Blackmagic converter, it can route a LunaLux machine, because to the network they look the same.
+      We test against those converters on our own bench, in both directions.</p>
+      <p>When raw 4K will not fit the link, PyroWave carries it as ST 2110-22 at a fraction of the bandwidth and, measured machine to machine on our bench, no added frames of delay. A 10 GbE network stays enough.</p>
     </div>
     <figure>
       <div class="shot"><img src="images/settings-nmos.jpg" width="1920" height="1200" alt="LunaLux Settings, NMOS page: this machine's senders on the left, its receivers on the right, routes patched between them" loading="lazy"></div>
-      <figcaption>The NMOS page in Settings, with this machine's senders on the left and its receivers on the right. You can patch here, or leave it to whichever controller you already use.</figcaption>
+      <figcaption>Routing in Settings: senders left, receivers right. Patch here, or let the controller you already own do it.</figcaption>
     </figure>
   </div>
 
   <div class="row flip">
     <div class="text">
-      <p>Each pattern row in Sender is a separate sender with its own multicast group.
-      You pick the group when you create the sender, and LunaLux checks it against every other sender on the network before it lets you use it.
-      If someone else already has that group, it tells you who.</p>
+      <p>Multicast groups are where IP video goes wrong at 2 a.m.
+      LunaLux asks for the group when you create a sender, checks it against every sender it can see on the network, and refuses it with a name if someone already has it.
+      Two senders that still collide show up red on the Machines page.</p>
     </div>
     <figure>
       <div class="shot"><img src="images/settings-sender.jpg" width="1920" height="1200" alt="LunaLux Settings, Test Pattern Sender page with two rows running" loading="lazy"></div>
-      <figcaption>The Test Pattern Sender page in Settings, with two rows running.</figcaption>
+      <figcaption>Test patterns in Settings. Each row is a sender with its own group, on the air with one click.</figcaption>
     </figure>
   </div>
 
   <div class="row">
     <div class="text">
-      <p>The Machines page lists every LunaLux machine it can find, with its version, MTU, PTP state and load,
-      what it is sending and receiving, and which apps are open on it.
-      The groups in use are read from the network itself, so if two senders end up on the same group, both turn red.</p>
+      <p>You do not run one machine. You run a room.
+      The Machines page shows every LunaLux box on the network with its PTP lock, MTU, load, what it is sending and receiving, and which apps are open, and takes you to any of them in a click.
+      No SSH, no list of addresses taped to the monitor.</p>
     </div>
     <figure>
       <div class="shot"><img src="images/settings-machines.jpg" width="1920" height="1200" alt="LunaLux Settings, Machines page: one row per machine with its senders, receivers and apps, and the groups in use below" loading="lazy"></div>
-      <figcaption>The Machines page in Settings. One row per machine, and the groups in use below.</figcaption>
+      <figcaption>The whole room on one page. Groups in use are read from the wire, not from a spreadsheet.</figcaption>
     </figure>
   </div>
 
   <div class="row flip">
     <div class="text">
-      <p>A Viewer window is something you set up once and keep.
-      It has a name and its own NMOS receiver, so a stream can be routed to it from any controller on the network, including from another machine.
-      When the stream stops, the window goes black and says NO SIGNAL straight away rather than freezing on the last frame.</p>
+      <p>Engineers cut from what the monitor shows, so a monitor must never lie.
+      A Viewer window goes black and says NO SIGNAL the instant its feed stops. It never holds a frozen frame as if it were live.
+      Each window has a name and an NMOS receiver of its own, so your controller treats it like a monitor on the wall, and it comes back after a reboot with the same feed.</p>
     </div>
     <figure>
       <div class="shot"><img src="images/viewer.png" width="1920" height="1080" alt="A LunaLux Viewer showing colour bars, with the stream's name and address on the picture" loading="lazy"></div>
-      <figcaption>A Viewer window showing a test pattern. The title is the name of the machine sending it.</figcaption>
+      <figcaption>A Viewer window. The source's name and address are on the picture, so you always know what you are looking at.</figcaption>
     </figure>
   </div>
 </section>
